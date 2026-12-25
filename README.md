@@ -351,13 +351,17 @@ These features should be evaluated with a consistent train-validation split and 
 
 ## 15. Overall Findings
 
-1. `OverallQual` has the strongest observed numerical correlation with `SalePrice` among the features examined.
-2. Living area, garage capacity/area, and basement area also show positive relationships with sale price.
-3. Missing values need feature-specific interpretation; a blank may represent the absence of a facility.
-4. The target variable is right-skewed, and the highest sale price is above the upper IQR outlier threshold.
-5. Expensive and inexpensive houses show noticeable differences in quality, area, garage capacity, and construction year.
-6. Engineered features should be tested with validation metrics rather than selected only by correlation.
-7. Preserving the original DataFrame makes experiments easier to reproduce and audit.
+
+
+1. SalePrice Distribution: The target variable is positively skewed (skewness ≈ 1.88), indicating that most houses are concentrated in lower-to-middle price ranges, with a smaller number of expensive houses.
+
+   2.  Overall Quality: `OverallQual` has the strongest positive correlation with `SalePrice` (approximately 0.791) among the numerical features I investigated.
+
+3. Living Area: `GrLivArea` has a strong positive correlation with `SalePrice` (approximately 0.709), suggesting that above-ground living area is an important feature to investigate.
+
+4. Missing Values: The dataset contains 7,829 missing cells (approximately 6.62%). Some missing values may represent the absence of a facility, so their treatment requires understanding the feature meaning.
+
+5. Garage Features: `GarageCars` and `GarageArea` are strongly correlated (approximately 0.882), indicating that these two features contain overlapping information about garage capacity and size.
 
 ## 16. Tools and Libraries
 
